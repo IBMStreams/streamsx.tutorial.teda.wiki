@@ -1,8 +1,30 @@
-under construction
+# Objectives
 
-This document is the first chapter of a tutorial, which helps you to understand the Telecommunications Event Data Analytics (TEDA) application framework. The series guides you through the development of a fictive customer project that is based on this application framework. Working through the chapters of the tutorial, you extend your SPL application step-by-step by using more functions of the application framework.
+Before starting to develop a mediation application, your development system has to be configured, so the Telecommunications Event Data Analytics (TEDA) features are accessible.
 
-In this chapter of the tutorial, you learn how to install the Streams Studio plug-in for the framework and how to install and configure the Monitoring GUI.
+The TEDA application framework comes with a Monitoring GUI. The Monitoring GUI is a Java program that uses the Streams REST API to retrieve information from Streams jobs, like the health status and metrics. The Java program summarizes the important information for TEDA-based applications and displays them in a GUI.
 
-The use case is hypothetical, but similar requirements are seen in real projects. It is a telecommunication company with a number of MSCs (Mobile Switching Center) from two vendors in its network. The MSCs generate CDRs (Call Detail Record) for several events. The customer wants to process voice call records and SMS (Short Message Service) records. The records must be transformed to a common format, which is written into a CDR repository.
-At the end of the tutorial you will have developed the demo application, which is part of every full Streams installation. You can import it into your Streams Studio for reference. When you import the sample application, chose the teda.demoapp sample.
+After completing this module you should be able to:
+
+* Install the Streams Studio plug-in for the TEDA application framework
+* Install, run, and configure the Monitoring GUI
+
+# Prerequisites
+
+1. You installed IBM Streams version 4.1.1.
+2. You set the shell environment by sourcing `${STREAMS_INSTALL}/bin/streamsprofile.sh` into your `${HOME}/.bashrc`.
+3. You configured a Streams domain and a Streams instance. The domain can be a basic domain with embedded ZooKeeper with a single-host instance.
+4. You installed Streams Studio.
+
+# Concepts
+
+
+# Tasks
+
+
+# Fast Facts
+
+
+# Self Check
+
+
