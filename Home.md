@@ -2,21 +2,23 @@ Welcome to the streamsx.tutorial.teda wiki, which is related to the Telecommunic
 
 The Telecommunications Event Data Analytics toolkit provides a set of generic operators that are used in telecommunications applications, and it also provides an application framework that enables you to set up mediation applications. These applications that are capable to process mass data and run near real-time analytics, are based on code templates and support customization, configurable parallel processing, graceful application shutdown, and reliable file processing.
 
-The goal of this tutorial project is to introduce beginners into the application framework and its capabilities, to provide background information and links to reference documentation. While following the chapters of this tutorial, you will incrementally create a complex mediation application, and learn how to setup, configure, customize, run, and monitor this application. The result of this tutorial is the mediation application that is provided with and can be imported from the com.ibm.streams.teda toolkit.
+The goal of this tutorial project is to introduce beginners into the application framework and its capabilities, to provide background information and links to reference documentation. While following the tutorial modules, you will incrementally create a complex mediation application, and learn how to setup, configure, customize, run, and monitor this application. The result of this tutorial is the mediation application that is provided with and can be imported from the com.ibm.streams.teda toolkit.
+
+The tutorial uses a fictive customer project. The use case is hypothetical, but similar requirements are seen in real projects. It is a telecommunication company with a number of MSCs (Mobile Switching Center) from two vendors in its network. The MSCs generate CDRs (Call Detail Record) for several events. The customer wants to process voice call records and SMS (Short Message Service) records. The records must be transformed to a common format, which is written into a CDR repository.
 
 If you are interested in an overview, please read the following streamsDev articles first:
 
 * [An Introduction to Streaming Telecommunications Event Data Analytics (TEDA)](https://developer.ibm.com/streamsdev/docs/introduction-streaming-telecommunications-event-data-analytics-teda/) from 2016-01-04
 * [Getting Started with Streaming Telecommunications Event Data Analytics (TEDA)](https://developer.ibm.com/streamsdev/docs/getting-started-streaming-telecommunications-event-data-analytics-teda/) from 2016-02-04
 
-Please perform the tasks that are described in the following tutorial chapters:
+Please perform the tasks that are described in the following tutorial modules:
 
-* Chapter 1: Preparing your development system [under construction]
-* Chapter 2: Creating, running, and monitoring the basic mediation application [under construction]
-* Chapter 3: Customizing for input files in CSV format [under construction]
-* Chapter 4: Customizing the business logic (first steps) [under construction]
-* Chapter 5: Customizing for input files in binary format (fixed-size structures) [under construction]
-* Chapter 6: Customizing for input files in binary format (ASN.1) [under construction]
-* Chapter 7: [under construction]
-* Chapter 8: [under construction]
-* Chapter 9: [under construction]
+* Module 1: Preparing your development system [under construction]
+* Module 2: Creating, running, and monitoring the basic mediation application [under construction]
+* Module 3: Customizing for input files in CSV format [under construction]
+* Module 4: Customizing the business logic (first steps) [under construction]
+* Module 5: Customizing for input files in binary format (fixed-size structures) [under construction]
+* Module 6: Customizing for input files in binary format (ASN.1) [under construction]
+* Module 7: [under construction]
+* Module 8: [under construction]
+* Module 9: [under construction]
