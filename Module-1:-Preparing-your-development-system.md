@@ -46,11 +46,22 @@ The TEDA plug-in provides wizards to create SPL projects that are based on the T
 1. To install the TEDA plug-in, start your Streams Studio and go to **Help > Install New Software** and click **Add…** in the _Available Software_ dialog window. The _Add Repository_ dialog opens.
 2. Enter a name for the software location and click **Local…**. A file dialog opens.
 3. Navigate to your Streams installation directory (`$STREAMS_INSTALL`) and select `$STREAMS_INSTALL/etc/eclipse`. Click **OK** in the file dialog window and in the _Add Repository_ dialog window. The software from the new local repository is displayed.
+
+  ![Available Software dialog]( https://github.com/IBMStreams/streamsx.tutorial.teda/blob/master/img/module-01/AvailableSoftwareDialog_AddSoftwareRepository.png)
+
+  ![Available Software dialog]( https://github.com/IBMStreams/streamsx.tutorial.teda/blob/master/img/module-01/AvailableSoftwareDialog.png)
+
 4. Expand the Streams Studio _Optional Features_ tree, select **IBM InfoSphere Streams Telecommunications Event Data Analytics**, and click **Next >**.
 5. On the _Install Details_ page, click **Next >**.
 6. On the _Review license_ page, accept the license and click **Finish**.
 7. Confirm the security warning with **OK**.
+
+  ![Security Warning dialog]( https://github.com/IBMStreams/streamsx.tutorial.teda/blob/master/img/module-01/SecurityWarning.png)
+
 8. Confirm Streams Studio restart with **Yes**. Streams Studio is restarting.
+
+  ![Software Updates dialog]( https://github.com/IBMStreams/streamsx.tutorial.teda/blob/master/img/module-01/SoftwareUpdates.png)
+
 9. Verify that you find the following new menu items in your Streams Studio:
   * **Help > Cheat Sheets... > InfoSphere Streams Telecommunications Event Data Analytics > Customizing the ASN1Parse operator**
   * **File > New > Project... > InfoSphere Streams Telecommunications Event Data Analytics > ITE Application Project**
