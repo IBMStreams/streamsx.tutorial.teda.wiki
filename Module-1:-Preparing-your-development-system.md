@@ -44,7 +44,9 @@ The variable SPLC_FLAGS is optional. Its value is used as command line option fo
 The TEDA plug-in provides wizards to create SPL projects that are based on the TEDA application framework, and cheat sheets.
 
 1. To install the TEDA plug-in, start your Streams Studio and go to **Help > Install New Software** and click **Add…** in the _Available Software_ dialog window. The _Add Repository_ dialog opens.
+
 2. Enter a name for the software location and click **Local…**. A file dialog opens.
+
 3. Navigate to your Streams installation directory (`$STREAMS_INSTALL`) and select `$STREAMS_INSTALL/etc/eclipse`. Click **OK** in the file dialog window and in the _Add Repository_ dialog window. The software from the new local repository is displayed.
 
   ![Available Software dialog]( https://github.com/IBMStreams/streamsx.tutorial.teda/blob/master/img/module-01/AvailableSoftwareDialog_AddSoftwareRepository.png)
@@ -52,8 +54,11 @@ The TEDA plug-in provides wizards to create SPL projects that are based on the T
   ![Available Software dialog]( https://github.com/IBMStreams/streamsx.tutorial.teda/blob/master/img/module-01/AvailableSoftwareDialog.png)
 
 4. Expand the Streams Studio _Optional Features_ tree, select **IBM InfoSphere Streams Telecommunications Event Data Analytics**, and click **Next >**.
+
 5. On the _Install Details_ page, click **Next >**.
+
 6. On the _Review license_ page, accept the license and click **Finish**.
+
 7. Confirm the security warning with **OK**.
 
   ![Security Warning dialog]( https://github.com/IBMStreams/streamsx.tutorial.teda/blob/master/img/module-01/SecurityWarning.png)
@@ -69,9 +74,53 @@ The TEDA plug-in provides wizards to create SPL projects that are based on the T
 
 You find the procedure also in the IBM Knowledge Center under [Reference > Toolkits > SPL standard and specialized toolkits > com.ibm.streams.teda > Configuring > Configuring Telecommunications Event Data Analytics for InfoSphere Streams Studio](http://www-01.ibm.com/support/knowledgecenter/SSCRJU_4.1.1/com.ibm.streams.toolkits.doc/spldoc/dita/tk$com.ibm.streams.teda/tk$com.ibm.streams.teda$6.html).
 
+## Installing the Monitoring GUI
+
+The TEDA Monitoring GUI is a Java™ application that monitors the operation of TEDA applications. It displays the status of jobs and the usage of resources, such as memory that is consumed for data deduplication and lookup. It can also display the status of other Streams jobs that are not built on the basis of the TEDA framework.
+
+The Monitoring GUI uses Streams REST APIs to retrieve the necessary data from the Streams instances. Therefore, it can be deployed on remote hosts where IBM Streams is not installed. The GUI can run on a Windows or Linux computer and requires a suitable Java Runtime Environment.
+
+The GUI is provided as a sample application of IBM Streams. For simplicity, you should run the Monitoring GUI on your Streams host. To install the application, you need to copy the file archive that contains it only into your home directory and extract it:
+
+    cp $STREAMS_INSTALL/samples/com.ibm.streams.teda/demo/MonitoringGUI.zip $HOME
+    cd $HOME
+    unzip MonitoringGUI.zip
+
+The directory MonitoringGUI is created in your home directory, which contains the application.
+
+You find all information about the Monitoring GUI in the IBM Knowledge Center under [Reference > Toolkits > SPL standard and specialized toolkits > com.ibm.streams.teda > Application Framework > Tools > Monitoring GUI](http://www-01.ibm.com/support/knowledgecenter/SSCRJU_4.1.1/com.ibm.streams.toolkits.doc/spldoc/dita/tk$com.ibm.streams.teda/tk$com.ibm.streams.teda$25.html).
+
+## Starting and configuring the Monitoring GUI
+
+Before you initially configure the Monitoring GUI, you must start the Streams domain, so the Monitoring GUI can connect with the Streams Web Service (SWS).
+
+To start the Monitoring GUI, change into the directory, where you installed the Monitoring GUI and run the shell script teda-monitor.sh.
+
+    cd $HOME/MonitoringGUI
+    ./teda-monitor.sh
+
+![Monitoring GUI - Settings Dialog]( https://github.com/IBMStreams/streamsx.tutorial.teda/blob/master/img/module-01/MonitoringGUI_Settings.png)
+
+For initial configuration, select **Action > Settings** from the menu. In the _Settings_ dialog, click **New** to create a new connection with your Streams domain.
+
+Note: The data that you need to enter into the _New Connection_ dialog differs from the following figure. Provide a unique connection name, for example, TEDA. Extract the host and port number from the output of command `streamtool geturl`. For example, if this command shows the following URL, enter `streams1.localdomain` as the host, and 8650 as port.
+
+    streamtool geturl
+    https://streams1.localdomain:8650/streams/domain/console
+
+![Monitoring GUI - New Connection Dialog]( https://github.com/IBMStreams/streamsx.tutorial.teda/blob/master/img/module-01/MonitoringGUI_NewConnection.png)
+ 
+As user and password enter your user ID and password. These credentials are the same you use to login into the Streams console.
+
+If the connection status in the Monitoring GUI shows one successful connection, you succeeded.
+
+![Monitoring GUI - Status Bar]( https://github.com/IBMStreams/streamsx.tutorial.teda/blob/master/img/module-01/MonitoringGUI_StatusBar.png)
+
 # Fast Facts
 
 
 # Self Check
 
+# Next Steps
 
+Now you are ready to create your first SPL project that is based on the TEDA framework. In the next module, you will learn how to create the SPL project for a simple mediation use case.
