@@ -4,6 +4,8 @@ The Telecommunications Event Data Analytics toolkit provides a set of generic op
 
 The goal of this tutorial project is to introduce beginners into the application framework and its capabilities, to provide background information and links to reference documentation. While following the tutorial modules, you will incrementally create a complex mediation application, and learn how to setup, configure, customize, run, and monitor this application. The result of this tutorial is the mediation application that is provided with and can be imported from the com.ibm.streams.teda toolkit.
 
+The tutorial is released for Streams version 4.1.1.
+
 The tutorial uses a fictive customer project. The use case is hypothetical, but similar requirements are seen in real projects. It is a telecommunication company with a number of MSCs (Mobile Switching Center) from two vendors in its network. The MSCs generate CDRs (Call Detail Record) for several events. The customer wants to process voice call records and SMS (Short Message Service) records. The records must be transformed to a common format, which is written into a CDR repository.
 
 If you are interested in an overview, please read the following streamsDev articles first:
@@ -22,3 +24,5 @@ Please perform the tasks that are described in the following tutorial modules:
 * Module 7: [under construction]
 * Module 8: [under construction]
 * Module 9: [under construction]
+
+Hint: The screenshots in the modules might show paths to an older Streams version, for example, version 4.1.0.0. The screenshots will be updated only if there is an important change or information that needs to be explained. Apply the correct paths to the Streams versions, for which this tutorial is released.
