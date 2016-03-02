@@ -15,7 +15,7 @@ If you are interested in an overview, please read the following streamsDev artic
 
 Please perform the tasks that are described in the following tutorial modules:
 
-* Module 1: Preparing your development system [under construction]
+* [Module 1: Preparing your development system]( https://github.com/IBMStreams/streamsx.tutorial.teda/wiki/Module-1:-Preparing-your-development-system )
 * Module 2: Creating, running, and monitoring the basic mediation application [under construction]
 * Module 3: Customizing for input files in CSV format [under construction]
 * Module 4: Customizing the business logic (first steps) [under construction]
