@@ -6,12 +6,12 @@ The tasks that the Streams Studio wizards perform can also run on the command li
 
 After completing this module you should be able to:
 
-    Create a TEDA-based Streams application using the Streams Studio's ITE Application Project wizard
-    Build the TEDA-based SPL project
-    Run the TEDA-based SPL project
-    Move data files that the running TEDA-based Streams job processes, to the appropriate input directory
-    Monitor the running TEDA-based Streams job using the Monitoring GUI
-    Shut down the running TEDA-based Streams job gracefully
+* Create a TEDA-based Streams application using the Streams Studio's ITE Application Project wizard
+* Build the TEDA-based SPL project
+* Run the TEDA-based SPL project
+* Move data files that the running TEDA-based Streams job processes, to the appropriate input directory
+* Monitor the running TEDA-based Streams job using the Monitoring GUI
+* Shut down the running TEDA-based Streams job gracefully
 
 # Prerequisites
 
