@@ -115,10 +115,13 @@ The sample directory contains sample files, which can be processed by an ITE app
 
 **Important**: Always move the input files to make the files appear atomically in the target directory. If the files do not appear atomically in the input directories, the applications might read incomplete files.
  
-After processing, the input file is moved from directory in to `in/archive`. The `out` directory contains the subdirectories `load`, `rejected`, and `statistics` for the output files with successfully processed data, rejected data and statistics.
+After processing, the input file is moved from the `in` directory to `in/archive`. The `out` directory contains the sub-directories `load`, `rejected`, and `statistics` for the output files with successfully processed data, rejected data and statistics.
+
+![Project Explorer shows the data directory tree with processed files]( https://github.com/IBMStreams/streamsx.tutorial.teda/blob/master/img/module-02/ProjectExplorerDataDirectoryWithFiles.png)
+
+After refreshing the Monitoring GUI (press F5), the changed metrics reflect that the file is processed.
 
 ![Monitoring GUI after data processing]( https://github.com/IBMStreams/streamsx.tutorial.teda/blob/master/img/module-02/MonitoringGUIAfterDataProcessing.png)
-
 
 ## Shutting down the ITE application gracefully
 
