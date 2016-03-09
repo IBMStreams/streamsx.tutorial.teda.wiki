@@ -47,7 +47,7 @@ The following tasks are performed:
 
 Open your Streams Studio and go to **File > New > Project…**. Scroll down to **InfoSphere Streams Telecommunications Event Data Analytics**, and open this entry. Streams Studio presents two different project options: ITE Application Project, and Lookup Manager Application Project. Select **ITE Application Project** and click **Next >**.
 
-![New Project dialog]( https://github.com/IBMStreams/streamsx.tutorial.teda/blob/master/img/module-02/NewProjectWizard.png)
+![New Project dialog]( https://github.com/IBMStreams/streamsx.tutorial.teda/blob/master/img/module-02/NewProjectWizards.png)
 
 The New ITE application project dialog opens. Here you can initially configure your Streams application and where it is stored.
 
