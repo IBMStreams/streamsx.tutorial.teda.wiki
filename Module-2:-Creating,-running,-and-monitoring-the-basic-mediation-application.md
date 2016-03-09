@@ -145,3 +145,7 @@ You can also close the Monitoring GUI.
 # Fast Facts
 
 # Self Check
+
+# Next Steps
+
+You discuss the format of the input data and the requirements regarding the processing of your data. Then, you start the customization of the application, like defining SPL types that are used for the data, and customizing the parser and the processing logic.
