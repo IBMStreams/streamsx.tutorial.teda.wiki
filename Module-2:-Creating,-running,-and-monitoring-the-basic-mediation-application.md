@@ -45,11 +45,80 @@ The following tasks are performed:
 
 ## Creating an ITE application project
 
+Open your Streams Studio and go to **File > New > Project…**. Scroll down to **InfoSphere Streams Telecommunications Event Data Analytics**, and open this entry. Streams Studio presents two different project options: ITE Application Project, and Lookup Manager Application Project. Select **ITE Application Project** and click **Next >**.
+
+![New Project dialog]( https://github.com/IBMStreams/streamsx.tutorial.teda/blob/master/img/module-02/NewProjectWizard.png)
+
+The New ITE application project dialog opens. Here you can initially configure your Streams application and where it is stored.
+
+![ITE Application Project wizard]( https://github.com/IBMStreams/streamsx.tutorial.teda/blob/master/img/module-02/NewITEApplicationProjectWizard.png)
+
+Enter **teda.demoapp** as project name. This name becomes a part of the default location where the project is stored. Keep **Use default location** checked. Then, your project is created within the workspace directory (red underlined). Your workspace directory is most likely different than in the previous figure. Throughout the complete tutorial, this path is referred to as the _workspace directory_ or simply as the _workspace_.
+
+Select **Variant A** for your first ITE application. This variant is a simple file-to-file processing. You can find more information about the different variants in the IBM Knowledge Center under [Reference > Toolkits > SPL standard and specialized toolkits > com.ibm.streams.teda > Application framework > Architecture > ITE application > Variants](http://www.ibm.com/support/knowledgecenter/SSCRJU_4.1.1/com.ibm.streams.toolkits.doc/spldoc/dita/tk$com.ibm.streams.teda/tk$com.ibm.streams.teda$14.html).
+
+Enter **demoapp** as the namespace. This namespace becomes the most-outer SPL namespace of the ITE application. Leave the **Use Lookup Manager** switch unchecked. The ITE application that you create in the first step does not use lookup data, which needs to be managed. Also, keep the default value for the control path.
+
+Click **Finish**. The teda.demoapp SPL project is created and automatically built. The build process takes some time.
+
+![Project Explorer showing the content of the created SPL project]( https://github.com/IBMStreams/streamsx.tutorial.teda/blob/master/img/module-02/ProjectExplorerAfterProjectCreation.png)
+
 ## Building the ITE application project
+
+First, you should disable automatic builds in your Streams Studio. This setting avoids that the external builder builds the application after every change. Uncheck the menu item **Project > Build Automatically**.
+
+![Build Automatically menu item in Project menu]( https://github.com/IBMStreams/streamsx.tutorial.teda/blob/master/img/module-02/DisabledAutomaticBuild.png)
+
+When you customize your application later, you can build the application from Streams Studio from the **Project** menu by selecting **Build Project**. You can also right-click at the project teda.demoapp in the Project Explorer, and select **Build Project** from the pop-up menu.
+
+![Right-click Build Project]( https://github.com/IBMStreams/streamsx.tutorial.teda/blob/master/img/module-02/RightClickBuildProject.png)
 
 ## Running and monitoring the ITE application
 
+The Main composite of the ITE application has the name ITEMain. You find it in the Project Explorer under the **demoapp** namespace. However, before you can start the application you must start the Streams instance.
+
+![Lauch demoapp application]( https://github.com/IBMStreams/streamsx.tutorial.teda/blob/master/img/module-02/RightClickLaunch.png)
+
+To submit the application to a Streams runtime, navigate to the Project Explorer.
+
+* Expand the **demoapp** namespace.
+* Right-click on **ITEMain [External builder]**.
+* Select **Launch…** from the menu. The Edit Configuration dialog window opens.
+* You can keep all submission time values as they are. Click **Continue**.
+* In the Save Changes dialog, click **No**.
+
+The application is submitted to your Streams instance.
+
+**Note**: For the tutorial, you should always select **No** in the Save Changes dialog to avoid that Streams Studio creates a launch configuration for the application. The launch configuration contains the default values for the submission time parameters, which are derived from the TEDA configuration file. If you save the build configuration, and change the configuration file later, your application can be started with invalid or undesired submission time parameters.
+
+If the Monitoring GUI is not yet running, start it now. To do so, open a terminal window and enter following commands:
+
+    cd $HOME/MonitoringGUI
+    ./teda-monitor.sh
+
+The Monitoring GUI starts and shows the ITEMain job. If you select a job, you can see the details of the selected job in the Job Details area of the application.
+
+![Monitoring GUI after job submission]( https://github.com/IBMStreams/streamsx.tutorial.teda/blob/master/img/module-02/MonitoringGUI.png)
+
+**Note**: During the startup phase of the application, its status might be displayed as critical. Some seconds later the application changes its status to healthy.
+
 ## Moving sample data files to the application's input directory to process the data
+
+When you start the ITE application for the first time, it creates the directories for input, output, and other functions. With the default settings, these directories are created under `WORKSPACE/teda.demoapp/data`. After refreshing the **Resources** tree, you find them under **Resources/data** in the Project Explorer in Streams Studio. The `in` directory is the directory for input data, the `out` directory contains the various output files.
+
+![Project Explorer shows the data directory tree]( https://github.com/IBMStreams/streamsx.tutorial.teda/blob/master/img/module-02/ProjectExplorerDataDirectory.png)
+
+The sample directory contains sample files, which can be processed by an ITE application that uses the embedded sample code. Open a terminal window and change into the data directory. Then, move a file into the input directory:
+
+    cd WORKSPACE/teda.demoapp/data
+    mv sample/csv/TEDA_3_CSV11_20140815000000_6868.DAT in
+
+**Important**: Always move the input files to make the files appear atomically in the target directory. If the files do not appear atomically in the input directories, the applications might read incomplete files.
+ 
+After processing, the input file is moved from directory in to `in/archive`. The `out` directory contains the subdirectories `load`, `rejected`, and `statistics` for the output files with successfully processed data, rejected data and statistics.
+
+![Monitoring GUI after data processing]( https://github.com/IBMStreams/streamsx.tutorial.teda/blob/master/img/module-02/MonitoringGUIAfterDataProcessing.png)
+
 
 ## Shutting down the ITE application gracefully
 
