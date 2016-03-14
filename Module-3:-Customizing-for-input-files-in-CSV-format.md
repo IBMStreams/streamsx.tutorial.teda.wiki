@@ -107,6 +107,9 @@ The configuration and customization consists of the following tasks:
 4. Configuring the file reader
 5. Customizing the data schema
 6. Implementing a CSV file reader
+7. Building and starting the ITE application
+8. Moving sample data files to the application's input directory to process the data
+9. Shutting down the ITE application gracefully and cleaning up
 
 ## Opening the config.cfg file
 
@@ -205,8 +208,181 @@ The **ReaderRecordType** is the stream schema that is common for all CDRs, indep
 
 ## Implementing a CSV file reader
 
+As mentioned before, you create a FileReaderCustomCSV composite for CSV file reading. The framework project wizard generates just one empty FileReaderCustom composite in `FileReaderCustom.spl`. If a project needs only one file reader, this SPL file can be customized, but projects often need different file readers. It is recommended to copy the original `FileReaderCustom.spl` file to `FileReaderCustomCSV.spl` for creating the custom file reader. You find this file in directory in Streams Studio under **Resources/demoapp.chainprocessor.reader.custom**. Copy the file in Streams Studio.
+
+Open the **Resources/demoapp.chainprocessor.reader.custom/FileReaderCustomCSV.spl** file and rename the contained FileReaderCustom composite to FileReaderCustomCSV. Remember that you specified this composite name for the `ite.ingest.reader.parserList` parameter and assigned to the `CSV` file type string.
+
+The FileReaderCustomCSV file contains the composite with the instantiation of a file reader, which follows the frameworks reader interfaces. The framework provides three built-in configurable file readers: FileReaderCSV, FileReaderASN1, and FileReaderStructure. You select the CSV file reader and set its parameters, which must match the use case requirements.
+
+Either copy and paste the following code to the FileReaderCustomCSV.spl file replacing the existing composite operator, or adjust the inner composite name and the parameters one by one comparing the following and the existing code.
+
+**Hint**: Typically, the customizable parts of composite operators are marked with `// custom code begin` and `// custom code end`.
+
+    public composite FileReaderCustomCSV (
+        input 
+            stream<TypesCommon.FileIngestSchema> FileIn;
+        output
+            stream<TypesCommon.ReaderOutStreamType> ReaderRec,
+            stream<TypesCommon.ParserStatisticsStream> ReaderStat
+    )   {
+        param
+            expression<rstring> $groupId;
+            expression<rstring> $chainId;
+        graph
+            (
+            stream<TypesCommon.ReaderOutStreamType> ReaderRec;
+            stream<TypesCommon.ParserStatisticsStream> ReaderStat
+            ) = 
+                // ------------------------------------------------
+                // custom code begin
+                // ------------------------------------------------
+                // Select the file reader operator
+                // a) FileReaderCSV or
+                // b) FileReaderASN1 or
+                // c) FileReaderStructure or
+                // d) Create your own parsers based on CustomParserTemplate
+                FileReaderCSV
+                // ------------------------------------------------
+                // custom code end
+                // ------------------------------------------------
+                (FileIn as IN) {
+                param
+                    groupId : $groupId;
+                    chainId : $chainId;
+                    // ------------------------------------------------
+                    // custom code begin
+                    // ------------------------------------------------
+                    /**
+                     * operator record stream output type.
+                     */
+                    parserRecordOutputType: ReaderRecordType;
+                    /**
+                     * FileReaderStructure/FileReaderCSV: The mapping document parameter
+                     */
+                    mappingDocument: "etc/demo_csv_mapping.xml";
+                    // ------------------------------------------------
+                    // custom code end
+                    // ------------------------------------------------
+            }
+    }
+
+With this customization, you instantiate a file reader around the built-in CSV reader. You parametrize this parser operator to generate just the common CDR format. It can be directly derived from the input format of the CSV reader because all needed elements are available in the CSV structure.
+
+You must configure the CSV reader operator with a mapping document, which specifies the mapping between the columns within the file and the attributes of the output tuple.
+
+**Providing the mapping document for the CSV file reader**
+
+If you use the built-in FileReaderCSV to read CSV files, you must provide a mapping document that specifies which CSV columns are mapped to which SPL attribute. The mapping document is an XML file.
+
+For this tutorial module, use the `demo_csv_mapping.xml` name as specified in the **mappingDocument** parameter for the FileReaderCSV operator. The file must be created in the Resources/etc directory.
+
+Either open the Resources/etc/custom_csv_mapping.xml file and save it as demo_csv_mapping.xml by using **File > Save As…**, or create a new and empty demo_csv_mapping.xml file in the `etc` directory.
+
+[[img/module-03/custom_csv_mapping.png|alt=Save As dialog to create a custom_csv_mapping.xml mapping document]]
+
+Replace the content of the XML file with the following content.
+
+    <?xml version="1.0" encoding="UTF-8"?>
+    <mappings xmlns="http://www.ibm.com/software/data/infosphere/streams/csvparser">
+        <!-- this mapping is applied if the first CSV field contains the string "1",
+        the CSV line must have at least 20 fields -->
+        <mapping name="voice" filterIndex="0" filterValue="1" itemCountMin="20">
+            <assign/>
+            <assign/>
+            <assign/>
+            <assign/>
+            <assign/>
+            <assign/>
+            <assign/>
+            <assign/>
+            <assign/>
+            <assign/>
+            <assign/>
+            <assign/>
+            <assign/>
+            <assign/>
+            <assign/>
+            <assign/>
+            <assign/>
+            <assign/>
+            <assign/>
+            <assign/>
+        </mapping>
+        <!-- this mapping is applied if the first CSV field contains the string "2",
+        the CSV line must have at least 15 fields -->
+        <mapping name="sms" filterIndex="0" filterValue="2" itemCountMin="15">
+            <assign attribute="cdrRecordType" index="0"/>
+            <assign attribute="cdrRecordNumber" index="1"/>
+            <assign attribute="cdrCallReference" index="2"/>
+            <assign attribute="cdrCallingImsi" index="3"/>
+            <assign attribute="cdrCallingImei" index="4"/>
+            <assign attribute="cdrCallingNumber" index="5"/>
+            <assign attribute="cdrCalledNumberTon" index="6"/>
+            <assign attribute="cdrCalledNumberNpi" index="7"/>
+            <assign attribute="cdrCalledNumber" index="8"/>
+            <assign attribute="cdrCallingSubsFirstCi" index="9"/>
+            <assign attribute="cdrCauseForTermination" index="10"/>
+            <assign attribute="cdrCallType" index="11"/>
+            <assign attribute="cdrCallingNumberTon" index="12"/>
+            <assign attribute="cdrCallingNumberNpi" index="13"/>
+            <assign attribute="cdrCallReferenceTime" index="14"/>
+        </mapping>
+    </mappings>
+
+A detailed description of the mapping file of the CSV parser is contained in the toolkits reference in the IBM Knowledge Center under [Reference > Toolkits > SPL standard and specialized toolkits > com.ibm.streams.teda > com.ibm.streams.teda.parser.text > CSVParse](https://www.ibm.com/support/knowledgecenter/SSCRJU_4.1.1/com.ibm.streams.toolkits.doc/spldoc/dita/tk$com.ibm.streams.teda/op$com.ibm.streams.teda.parser.text$CSVParse.html).
+
+The following mapping principle is used:
+
+Assign a column from the CSV file to a certain SPL output schema attribute. The CSV file can contain two different structures, a voice CDR (first column value is "1", 20 attributes expected) and an SMS CDR (first column value is "2", 15 attributes expected). Both structures contain the RecordType as first attribute, which reflects the type of record. This attribute is used to select the mapping.
+
+So the mapping for the voice CDR is:
+
+    <mapping name="voice" filterIndex="0" filterValue="1" itemCountMin="20">
+
+And the mapping for the SMS CDR is:
+
+    <mapping name="sms" filterIndex="0" filterValue="2" itemCountMin="15">
+
+You specify the assignment of a column value in the CSV file to an attribute of the output schema by using an assign tag.
+
+A voice CDR in the CSV file has the same attributes in the same order as the output tuple of the parser. That’s why, you can use a simple assign element for each column of the voice CDR:
+
+    <assign/>
+
+An `<assign/>` XML element without `attribute` XML attribute means that the next SPL attribute is used for the assignment. A missing `index` XML attribute means that the next CSV column is used for the assignment.
+
+Since the SMS CDR has fewer attributes, you must map each column to its corresponding output schema attribute:
+
+    <assign attribute="cdrRecordType" index="0"/>
+    <assign attribute="cdrRecordNumber" index="1"/>
+    ...
+
+cdrRecordType and cdrRecordNumber are attributes of the SPL output type. The `index` attribute denotes the column number in the CSV file. The first column in the CSV file has an index of zero.
+
+**Note**: The index XML attribute can be omitted if the indexes are increasing without gaps. However, for a better understanding of the mapping principle the `index` attributes are included in the mapping for the SMS record.
+
+Note: Although used for the mapping of the voice CDR (to explain the incrementing index), it is recommended to always provide the `attribute` and `index` values, so the mapping is visible.
+
+## Building and starting the ITE application
+
+## Moving sample data files to the application's input directory to process the data
+
+## Shutting down the ITE application gracefully and cleaning up
+
+Shutdown and clean up the ITE application as described in [Module 2: Shutting down the ITE application gracefully](https://github.com/IBMStreams/streamsx.tutorial.teda/wiki/Module-2:-Creating,-running,-and-monitoring-the-basic-mediation-application#shutting-down-the-ite-application-gracefully).
+
+The quick summary is:
+
+* Use the teda-shutdown-job command line tool to gracefully shutdown the ITE application. In progress files are finished before the application is cancelled.
+
+* Remove the checkpoint, control, and out directories that are sub directories of the data directory. Either you remove them using Streams Studio or the rm command. This step is required to get rid of the file name history that is used for the file duplicate detection, and to start the next time from scratch.
+
+* Optionally, you can close the Monitoring GUI.
+
 # Fast Facts
 
 # Self Check
 
 # Next Steps
+
+In the next module you add a simple business logic that transforms the input data before writing the output files.
