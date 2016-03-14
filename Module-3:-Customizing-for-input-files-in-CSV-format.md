@@ -74,9 +74,56 @@ The business logic processes the files by applying the following logic:
 * Parse the files
 * Create a common stream schema for SMS and voice CDRs
 
-## Workflow
+## Customization Points
+
+When customizing the ITE application, it is recommended to follow the functional flow within the application structure.
+
+The following figure and table show the points that you need to customize in the ITE application during this module or that influence the customization like the different formats and stream schemes. Other parts don't need to be customized because it is not necessary for this module.
+
+[[img/module-03/Architecture.png|alt=The customization points]]
+
+|    Number    |    Functional Block                             |    What needs to be customized?                                                                                                                |
+|--------------|-------------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------|
+|    1         |    FileReader                                   |    A custom file reader is necessary   to read the CSV files.                                                                                  |
+|    1s        |    Stream, common FileReader output   stream    |    Define the common output stream   for all potential FileReaders, depending on the needed fields for the business   logic and the output.    |
+
+## Configuration
+
+While creating an ITE or - in later modules - a Lookup Manager Application project a `config/config.cfg` configuration file is created that contains the compile-time parameters or submission-time parameter defaults for the application. Typically, you open the config.cfg file once and keep it open during the configuration and customization tasks because you change it during various tasks. Remember to save your changes before building the application.
+
+If config.cfg is mentioned in a task description, this file is meant.
+
+The configuration file already contains settings that are specific to the choices made during the project creation. It contains also settings that are commented out because they are optional or have defaults. As an application developer, you must decide whether they are needed in the project or not. Lastly, it contains settings that are mandatory and need to be changed to fit to the project needs. For getting familiar with all configuration parameters, read the parameter reference in the IBM Knowledge Center under [Reference > Toolkits > SPL standard and specialized toolkits >com.ibm.streams.teda > Parameter reference](http://www.ibm.com/support/knowledgecenter/SSCRJU_4.1.1/com.ibm.streams.toolkits.doc/spldoc/dita/tk$com.ibm.streams.teda/tk$com.ibm.streams.teda$167.html).
+
+Typically, you add parameter assignments below their descriptions.
 
 # Tasks
+
+The configuration and customization consists of the following tasks:
+
+1. Opening the config.cfg file
+2. Disabling the sample code and enabling the customizable code parts of the ITE application
+3. Configuring the file ingestion
+4. Configuring the file reader
+5. Customizing the data schema
+6. Implementing a CSV file reader
+
+## Opening the config.cfg file
+
+Expand **teda.demoapp/Resources/config** in the Project Explorer and open the **config.cfg** file. Keep this file open because you change it during various tasks.
+
+[[img/module-03/ConfigurationFile.png|alt=The configuration file in the Project Explorer]]
+
+## Disabling the sample code and enabling the customizable code parts of the ITE application
+
+The application framework wizard creates the project with fully functional sample code. Disable the sample code to start the customization process and to activate the customizable code parts. These customizable code parts are either empty, doing nothing, or typically contain a simple tuple forwarding. You edit the customizable code parts during the customization process by adding your algorithms and logic. Find the `ite.embeddedSampleCode` parameter in your config.cfg and insert following line after the parameter description.
+
+    ite.embeddedSampleCode=off
+
+## Configuring the file ingestion
+## Configuring the file reader
+## Customizing the data schema
+## Implementing a CSV file reader
 
 # Fast Facts
 
