@@ -49,9 +49,9 @@ The TEDA plug-in provides wizards to create SPL projects that are based on the T
 
 3. Navigate to your Streams installation directory (`$STREAMS_INSTALL`) and select `$STREAMS_INSTALL/etc/eclipse`. Click **OK** in the file dialog window and in the _Add Repository_ dialog window. The software from the new local repository is displayed.
 
-  ![Available Software dialog]( https://github.com/IBMStreams/streamsx.tutorial.teda/blob/master/img/module-01/AvailableSoftwareDialog_AddSoftwareRepository.png)
+  [[img/module-01/AvailableSoftwareDialog_AddSoftwareRepository.png|alt=Available Software dialog]]
 
-  ![Available Software dialog]( https://github.com/IBMStreams/streamsx.tutorial.teda/blob/master/img/module-01/AvailableSoftwareDialog.png)
+  [[img/module-01/AvailableSoftwareDialog.png|alt=Available Software dialog]]
 
 4. Expand the Streams Studio _Optional Features_ tree, select **IBM InfoSphere Streams Telecommunications Event Data Analytics**, and click **Next >**.
 
@@ -61,11 +61,11 @@ The TEDA plug-in provides wizards to create SPL projects that are based on the T
 
 7. Confirm the security warning with **OK**.
 
-  ![Security Warning dialog]( https://github.com/IBMStreams/streamsx.tutorial.teda/blob/master/img/module-01/SecurityWarning.png)
+  [[img/module-01/SecurityWarning.png|alt=Security Warning dialog]]
 
 8. Confirm Streams Studio restart with **Yes**. Streams Studio is restarting.
 
-  ![Software Updates dialog]( https://github.com/IBMStreams/streamsx.tutorial.teda/blob/master/img/module-01/SoftwareUpdates.png)
+  [[img/module-01/SoftwareUpdates.png|alt=Software Updates dialog]]
 
 9. Verify that you find the following new menu items in your Streams Studio:
   * **Help > Cheat Sheets... > InfoSphere Streams Telecommunications Event Data Analytics > Customizing the ASN1Parse operator**
@@ -99,7 +99,7 @@ To start the Monitoring GUI, change into the directory, where you installed the 
     cd $HOME/MonitoringGUI
     ./teda-monitor.sh
 
-![Monitoring GUI - Settings Dialog]( https://github.com/IBMStreams/streamsx.tutorial.teda/blob/master/img/module-01/MonitoringGUI_Settings.png)
+[[img/module-01/MonitoringGUI_Settings.png|alt=Monitoring GUI - Settings Dialog]]
 
 For initial configuration, select **Action > Settings** from the menu. In the _Settings_ dialog, click **New** to create a new connection with your Streams domain.
 
@@ -108,13 +108,13 @@ Note: The data that you need to enter into the _New Connection_ dialog differs f
     streamtool geturl
     https://streams1.localdomain:8650/streams/domain/console
 
-![Monitoring GUI - New Connection Dialog]( https://github.com/IBMStreams/streamsx.tutorial.teda/blob/master/img/module-01/MonitoringGUI_NewConnection.png)
+[[img/module-01/MonitoringGUI_NewConnection.png|alt=Monitoring GUI - New Connection Dialog]]
  
 As user and password enter your user ID and password. These credentials are the same you use to login into the Streams console.
 
 If the connection status in the Monitoring GUI shows one successful connection, you succeeded.
 
-![Monitoring GUI - Status Bar]( https://github.com/IBMStreams/streamsx.tutorial.teda/blob/master/img/module-01/MonitoringGUI_StatusBar.png)
+[[img/module-01/MonitoringGUI_StatusBar.png|alt=Monitoring GUI - Status Bar]]
 
 # Fast Facts
 
