@@ -278,7 +278,7 @@ For this tutorial module, use the `demo_csv_mapping.xml` name as specified in th
 
 Either open the Resources/etc/custom_csv_mapping.xml file and save it as demo_csv_mapping.xml by using **File > Save As…**, or create a new and empty demo_csv_mapping.xml file in the `etc` directory.
 
-[[img/module-03/custom_csv_mapping.png|alt=Save As dialog to create a custom_csv_mapping.xml mapping document]]
+[[img/module-03/demo_csv_mapping.png|alt=Save As dialog to create the demo_csv_mapping.xml mapping document]]
 
 Replace the content of the XML file with the following content.
 
