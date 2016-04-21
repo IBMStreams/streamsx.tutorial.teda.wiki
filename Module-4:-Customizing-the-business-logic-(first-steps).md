@@ -13,7 +13,7 @@ After completing this module you should be able to:
 
 # Prerequisites
 
-You completed [module 3](https://github.com/IBMStreams/streamsx.tutorial.teda/wiki/Module-3:-Customizing-for-input-files-in-CSV-format), which guided you through the creation of a TEDA-based sample mediation application.
+You completed [module 3](https://github.com/IBMStreams/streamsx.tutorial.teda/wiki/Module-3:-Customizing-for-input-files-in-CSV-format), which guided you through the customizing for input files in CSV format of a TEDA-based sample mediation application.
 
 # Concepts
 
