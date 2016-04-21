@@ -70,6 +70,49 @@ Expand **teda.demoapp/Resources/config** in the Project Explorer and open the **
 
 ## Configuring the type of the output data of the transformer
 
+The transformer applies business rules to the records and optionally enriches the records with enrichment data. Here you can integrate, for example, rules engines like [IBM's Operational Decision Manager (ODM)](http://www-01.ibm.com/support/knowledgecenter/SSCRJU_4.1.1/com.ibm.streams.toolkits.doc/spldoc/dita/tk$com.ibm.streams.rules/tk$com.ibm.streams.rules.html).
+The transformer uses the **ReaderRecordType** input schema, which is the superset of all input formats, plus some more SPL attributes, which you investigate later. The result tuples of the transformer are written to one or more output files. The CSV format is used by default.
+The way, how to write the output files, can be configured with the **ite.businessLogic.transformation.outputType** parameter. You can either select the so-called table row output type, or the record stream output type, which is the default output type.
+As opposed to record stream result tuples, which contain any number of SPL attributes, a tuple in a TableStream basically contains two string attributes. One holds the name of the target table in the database, the other holds a comma separated list of all attribute values to be written into the columns of the target table. Each input record from the so-called RecordStream can result in multiple tuples in the TableStream, one for each target table the transformed record needs to be written to.
+In this chapter of the tutorial, you select the record stream output. As the result, the output files contain all attributes from **TypesCustom.TransformedRecord** SPL type. This setting is the default after creating a new TEDA project. Verify that **ite.businessLogic.transformation.outputType** has the value **recordStream** or is not set at all. Then the default value is used, which is also **recordStream**.
+
+    ite.businessLogic.transformation.outputType=recordStream
+
+
+## Defining a schema extension for business logic results
+
+The transformer creates two more attributes by splitting the **CallReferenceTime** into date and time. You extend the schema of the transformer output stream with the **callStartDate** and **callStartTime** attributes that get the results of the split operation.
+Typically, you specify the transformer output type by modifying the TypesCustom.TransformedRecord type, which is located in the **Resources/demoapp.streams.custom/TypesCustom.spl** file. The TransformedRecord type is by default identical to the ReaderRecordType. The result of this default is that the transformer does not change its output schema. To include the extra attributes you have two options:
+
+In the tutorial, you use the first option. Insert the type definition TransformResultType for the extra attributes as static type into composite TypesCustom in **Resources/demoapp.streams.custom/TypesCustom.spl** file.
+
+    /**
+     * specifies the extra attributes that are derived from the CDR
+     */
+    static TransformResultType = tuple<
+        rstring callStartDate,
+        rstring callStartTime
+    >;
+    
+    /**
+     * Specifies the output schema of the pre context business logic
+     * (demoapp.chainprocessor.transformer.custom::DataProcessor) that is
+     * used if the **ite.businessLogic.transformation.outputType** parameter
+     * is set to recordStream.
+     */
+    static TransformedRecord = tuple<
+        // ------------------------------------------------
+        // custom code begin
+        // ------------------------------------------------
+        // add /replace with your custom attributes here
+        ReaderRecordType
+        // required for ite.storage.type=tableFile and ite.businessLogic.transformation.outputType=recordStream only
+        //tuple <rstring tablename, rstring tablerow> // Variant A
+        //tuple <rstring tablename> // Variant B or C
+        // ------------------------------------------------
+        // custom code end
+        // ------------------------------------------------
+    >;
 
 
 
