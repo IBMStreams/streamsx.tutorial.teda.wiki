@@ -117,7 +117,23 @@ In the tutorial, you use the first option. Insert the type definition TransformR
         // ------------------------------------------------
     >;
 
+In a second step, open the SPL file **Resouces/demoapp.streams.custom/ReaderTypes.spl** and extend the SPL type ReaderRecordType with TypesCustom.TransformResultType, which contains the two additional attributes.
 
+    type ReaderRecordType = TypesCustom.MobileSampleMsgFlat, TypesCustom.TransformResultType;
+
+Now you are ready to implement the transformer operator logic.
+
+## Implementing the transformer operator logic
+
+You implement the transformation logic in the **DataProcessor** composite in namespace **demoapp.chainprocessor.transformer.custom**. You find a default implementation in the **Resources/demoapp.chainprocessor.transformer.custom/DataProcessor.spl** file. It forwards the input tuples unmodified. Your transformer logic uses one Custom operator to transform and forward the input tuple and to forward the statistics tuple unmodified.
+
+[[img/module-04/DataProcessor.png|alt=DataProcessor]]
+
+The transformer uses the custom functions, **extractDateTime**, **twistAndTrimDigitString**, and **TBCDtoASCII**. You implement these functions in the same SPL namespace as the **DataProcessor** composite, even in the same file.
+
+Open the file DataProcessor.spl with the SPL editor of Streams Studio and replace the content with the following code:
+
+The customization of the transformer is done. Remember to save all files before you build and test the application.
 
 # Fast Facts
 
