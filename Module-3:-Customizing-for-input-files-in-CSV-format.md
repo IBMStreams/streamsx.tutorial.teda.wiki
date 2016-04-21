@@ -4,7 +4,7 @@ In [module 2](https://github.com/IBMStreams/streamsx.tutorial.teda/wiki/Module-2
 
 In this module, you customize the ITE application. You discuss the format of the input data and the requirements according to the internal data schemes. Then, you create and customize a file reader for processing comma-separated values (CSV files).
 
-At the end of this chapter, you have a scalable Streams application that processes Call Detail Records (CDRs) for text messages (SMS) and voice calls, which are stored in CSV files. The application writes the data into output files in CSV format as is, which means without applying any transformation.
+At the end of this module, you have a scalable Streams application that processes Call Detail Records (CDRs) for text messages (SMS) and voice calls, which are stored in CSV files. The application writes the data into output files in CSV format as is, which means without applying any transformation.
 
 After completing this module you should be able to:
 
