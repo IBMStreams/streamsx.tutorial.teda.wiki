@@ -17,6 +17,24 @@ You completed [module 3](https://github.com/IBMStreams/streamsx.tutorial.teda/wi
 
 # Concepts
 
+## Requirements for the Business Logic
+
+The business logic processes the files by applying the following logic:
+
+* Split the CallReferenceTime value having the ssmmhhDDMMYYCC format, into date and time with the formats CCYY-MM-DD and hh:mm:ss and store the parts in the callStartDate and callStartTime SPL attributes.
+* Remove trailing ‘F’ characters from CalledNumber and CallingNumber. 'F’ is used as a filler digit in [Telephony Binary Coded Decimals (TBCD)](https://en.wikipedia.org/wiki/Binary-coded_decimal) formatted address strings to get an even number of digits.
+* Convert the CallingImsi and CalledImsi attributes from TBCD format to a readable format.
+
+
+**The CSV output files**
+
+The output files contain the following attributes:
+* The modified input attributes
+* The callStartDate and callStartTime attributes, which are derived from the CallReferenceTime input attributes
+
+Those attributes, which are not present in the input, remain blank in the output files.
+
+
 # Tasks
 
 # Fast Facts
