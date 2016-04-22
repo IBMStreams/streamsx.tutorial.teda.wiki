@@ -190,7 +190,9 @@ The ITE application processed the input files from the `in` directory and moved 
 The naming scheme of these files is `inputFileName.csv`. These output files contain all attributes as defined for the output schema of the transformer, including the extra attributes. If you compare the input files with the output files, you notice that the required transformations are applied to the input data.
 
 Below you see the first two lines from `CDR_RGN1_20140205083000.csv` input file and the corresponding lines from the `CDR_RGN1_20140205083000.csv.csv` output file:
-   1,1,4131002400,**14040000000043**,21436500000041,**196105000045FFFFFFFFFFFF**,**13500049999957**,21436549999961,05,05,**186102999954FFFFFFFFFFFF**,00A1,0004,00000010,03,22,06,05,**00300805021420**,1268
+
+
+1,1,4131002400,**14040000000043**,21436500000041,**196105000045FFFFFFFFFFFF**,**13500049999957**,21436549999961,05,05,**186102999954FFFFFFFFFFFF**,00A1,0004,00000010,03,22,06,05,**00300805021420**,1268
 1,2,4131002400,**14040000000043**,21436500000041,**196105000045FFFFFFFFFFFF**,**13500049999957**,21436549999961,05,05,**186102999954FFFFFFFFFFFF**,00A1,0004,00000010,03,25,06,05,**00350805021420**,1268
 
 The transformed and derived attributes are formatted bold.
