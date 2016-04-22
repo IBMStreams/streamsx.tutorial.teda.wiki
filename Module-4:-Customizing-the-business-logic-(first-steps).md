@@ -142,6 +142,78 @@ Open the file DataProcessor.spl with the SPL editor of Streams Studio and replac
 
 The customization of the transformer is done. Remember to save all files before you build and test the application.
 
+## Building and starting the ITE application
+
+To build the ITE application, right-click on the **teda.demoapp** project in the Project Explorer, and select **Build Project** from the context menu. Then, start the Monitoring GUI. Remember that you have installed the Monitoring GUI in the `MonitoringGUI` directory directly under your home directory. Open a terminal window and run the following commands:
+
+    cd $HOME/MonitoringGUI
+    ./teda-monitor.sh
+
+Now start the ITE application. Go to the Project Explorer.
+
+* Expand the namespace **demoapp**.
+* Right-click on **ITEMain [External builder]**.
+* Select **Launch…** from the menu. The **Edit Configuration** dialog window opens.
+* You can keep all submission time values. Click **Continue**.
+* In the **Save Changes** dialog, click **No**.
+
+The Application is submitted to your Streams instance.
+
+Shortly after that, the submitted application appears in the Monitoring GUI, and its status goes to healthy after some seconds. If you select the application in the Monitoring GUI, you see that all metrics have the value 0.
+
+[[img/module-04/MonitoringGUI.png|alt=Monitoring GUI after job submission]]
+
+## Moving sample data files to the application's input directory to process the data
+
+Since you did not configure directories for input and output, the default directories are used for the file interface. All these directories are subdirectories of the data directory of your SPL application. The input directory is WORKSPACE/teda.demoapp/data/in.
+Your WORKSPACE/teda.demoapp/data/in/archive directory should still contain the input files that you copied in the previous chapter. If you deleted them by mistake, copy the data as described in chapter 3.
+Open a terminal window and run the following command to move the CSV files in to the input directory of the ITE application:
+
+    mv -v archive/*.csv .
+
+
+**Note:**
+
+Remember that you always move the files into the input directory to make the files appear atomically within the directory that is being scanned. You avoid that a file is processed while it is still being copied.
+The files are processed within 5 seconds. You can press F5 in the Monitoring GUI to refresh the metrics immediately, not waiting for the next refresh cycle.
+
+[[img/module-04/MonitoringGUI_ProcessedRecords.png|alt=Monitoring GUI after file processing]]
+
+You can see, that the application processed two files with total 200 tuples.
+
+Refresh the **Resources** tree of the ITE project in the Project Explorer to see the newly created files. When starting the application the first time, it creates a number of subdirectories in the `data` directory of the teda.demoapp application. These subdirectories contain various output files of the application.
+
+**What happened?**
+
+The ITE application processed the input files from the `in` directory and moved them back to `in/archive`. Note, that the archive directory contains also other files, which you copied before and which are ignored for now. The ITE application created also the files in the `out/load` directory. These files are the output files. 
+
+The naming scheme of these files is `inputFileName.csv`. These output files contain all attributes as defined for the output schema of the transformer, including the extra attributes. If you compare the input files with the output files, you notice that the required transformations are applied to the input data.
+
+Below you see the first two lines from `CDR_RGN1_20140205083000.csv` input file and the corresponding lines from the `CDR_RGN1_20140205083000.csv.csv` output file:
+   1,1,4131002400,**14040000000043**,21436500000041,**196105000045FFFFFFFFFFFF**,**13500049999957**,21436549999961,05,05,**186102999954FFFFFFFFFFFF**,00A1,0004,00000010,03,22,06,05,**00300805021420**,1268
+1,2,4131002400,**14040000000043**,21436500000041,**196105000045FFFFFFFFFFFF**,**13500049999957**,21436549999961,05,05,**186102999954FFFFFFFFFFFF**,00A1,0004,00000010,03,25,06,05,**00350805021420**,1268
+
+The transformed and derived attributes are formatted bold.
+
+1,1,4131002400,**41400000000034**,21436500000041,**196105000045**,**31050094999975**,21436549999961,5,5,**186102999954**,00A1,0004,00000010,3,22,6,5,**2014-02-05 08:30:00**,1268,**2014-02-05,08:30:00**
+1,2,4131002400,**41400000000034**,21436500000041,**196105000045**,**31050094999975**,21436549999961,5,5,**186102999954**,00A1,0004,00000010,3,25,6,5,**2014-02-05 08:35:00**,1268,**2014-02-05,08:35:00**
+
+## Shutting down the ITE application gracefully and cleaning up
+
+Shutdown and clean up the ITE application as described in [Module 2: Shutting down the ITE application gracefully](https://github.com/IBMStreams/streamsx.tutorial.teda/wiki/Module-2:-Creating,-running,-and-monitoring-the-basic-mediation-application#shutting-down-the-ite-application-gracefully).
+
+The quick summary is:
+
+* Use the teda-shutdown-job command line tool to gracefully shutdown the ITE application. In progress files are finished before the application is cancelled.
+
+* Remove the checkpoint, control, and out directories that are sub directories of the data directory. Either you remove them using Streams Studio or the rm command. This step is required to get rid of the file name history that is used for the file duplicate detection, and to start the next time from scratch.
+
+* Optionally, you can close the Monitoring GUI.
+
 # Fast Facts
 
 # Self Check
+
+# Next Steps
+
+As next steps, you add support for processing input files in binary and ASN.1 format. You can skip these steps and continue with adding lookups to the application.
