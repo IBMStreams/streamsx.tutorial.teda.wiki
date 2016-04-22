@@ -371,11 +371,12 @@ To build the ITE application, right-click on the **teda.demoapp** project in the
     ./teda-monitor.sh
 
 Now start the ITE application. Go to the Project Explorer.
-•	Expand the namespace **demoapp**.
-•	Right-click on **ITEMain [External builder]**.
-•	Select **Launch…** from the menu. The **Edit Configuration** dialog window opens.
-•	You can keep all submission time values. Click **Continue**.
-•	In the **Save Changes** dialog, click **No**.
+
+* Expand the namespace **demoapp**.
+* Right-click on **ITEMain [External builder]**.
+* Select **Launch…** from the menu. The **Edit Configuration** dialog window opens.
+* You can keep all submission time values. Click **Continue**.
+* In the **Save Changes** dialog, click **No**.
 
 The Application is submitted to your Streams instance.
 
@@ -411,19 +412,23 @@ The ITE application processed the input files from the `in` directory and moved 
 
 The directories and files have following content.
 
-`**/checkpoint**`
+**`/checkpoint`**
+
 This directory contains application internal status information. In your application scenario, it contains one file per chain and one for the application. Remember that you configured two parallel processing chains.
 
-`**/in**`
+**`/in`**
+
 All successfully processed files are moved from the `/in` directory into the `/in/archive` directory.
 
-`**/out/load**`
+**`/out/load`**
+
 For every processed file, the application creates an output file. The naming schema of these files is `<inputFileName>.csv`. The format of these output files is CSV with a number of columns that fit to the number of attributes in the common output schema. For each input tuple, you get an output tuple that has the parsed input values.
 
-`**/out/rejected**`
+**`/out/rejected`**
+
 If records are rejected for any reason, they appear in this directory. Here nothing was rejected.
 
-`**/statistics**`
+**`/statistics`**
 This directory contains the daily file processing statistic file. On day boundary, a new file is opened and the old file is moved into directory `/statistics/archive`.
 
 ## Shutting down the ITE application gracefully and cleaning up
