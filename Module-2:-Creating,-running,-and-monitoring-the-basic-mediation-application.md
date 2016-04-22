@@ -138,7 +138,7 @@ If you completed module 1, this command is within your search path. Assuming tha
 Remove the created directories from the data directory of the application to get a clean starting point for your next steps:
 
     cd WORKSPACE/teda.demoapp/data
-    rm -r checkpoint control in out
+    rm -r checkpoint control out
 
 You can also close the Monitoring GUI.
 
