@@ -138,6 +138,8 @@ The transformer uses the custom functions, **extractDateTime**, **twistAndTrimDi
 
 Open the file DataProcessor.spl with the SPL editor of Streams Studio and replace the content with the following code:
 
+[DataProcessor.spl](src/module-04/DataProcessor.spl)
+
 The customization of the transformer is done. Remember to save all files before you build and test the application.
 
 # Fast Facts
