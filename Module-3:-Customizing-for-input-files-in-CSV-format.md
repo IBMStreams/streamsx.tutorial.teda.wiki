@@ -393,7 +393,7 @@ To process some files, you first copy a folder with different input files from t
 Open a terminal window and run the following commands to move the files into the `input` directory of the ITE application:
 
     cd WORKSPACE/teda.demoapp/data/in
-    cp -Rv $STREAMS_INSTALL/samples/com.ibm.streams.teda/demo/teda_tutorial/teda.demoapp/data/in/archive
+    cp -Rv $STREAMS_INSTALL/samples/com.ibm.streams.teda/demo/teda_tutorial/teda.demoapp/data/in/archive .
     mv -v archive/*.csv .
 
 The files are processed within 5 seconds. You can press F5 in the Monitoring GUI to refresh the metrics immediately, not waiting for the next refresh cycle.
