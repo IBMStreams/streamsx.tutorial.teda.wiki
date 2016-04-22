@@ -429,6 +429,7 @@ For every processed file, the application creates an output file. The naming sch
 If records are rejected for any reason, they appear in this directory. Here nothing was rejected.
 
 **`/statistics`**
+
 This directory contains the daily file processing statistic file. On day boundary, a new file is opened and the old file is moved into directory `/statistics/archive`.
 
 ## Shutting down the ITE application gracefully and cleaning up
