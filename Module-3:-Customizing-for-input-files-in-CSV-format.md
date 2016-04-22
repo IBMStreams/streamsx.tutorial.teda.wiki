@@ -2,7 +2,7 @@
 
 In [module 2](https://github.com/IBMStreams/streamsx.tutorial.teda/wiki/Module-2:-Creating,-running,-and-monitoring-the-basic-mediation-application), you created an SPL project in Streams Studio using the Telecommunications Event Data Analytics (TEDA) wizard. The SPL project is a simple mediation application (ITE application) with sample code that is able to process the provided sample data.
 
-In this module, you customize the ITE application. You discuss the format of the input data and the requirements according to the internal data schemes. Then, you create and customize a file reader for processing comma-separated values (CSV files).
+In this module, you customize the ITE application. You discuss the format of the input data and the requirements according to the internal data schemas. Then, you create and customize a file reader for processing comma-separated values (CSV files).
 
 At the end of this module, you have a scalable Streams application that processes Call Detail Records (CDRs) for text messages (SMS) and voice calls, which are stored in CSV files. The application writes the data into output files in CSV format as is, which means without applying any transformation.
 
@@ -78,7 +78,7 @@ The business logic processes the files by applying the following logic:
 
 When customizing the ITE application, it is recommended to follow the functional flow within the application structure.
 
-The following figure and table show the points that you need to customize in the ITE application during this module or that influence the customization like the different formats and stream schemes. Other parts don't need to be customized because it is not necessary for this module.
+The following figure and table show the points that you need to customize in the ITE application during this module or that influence the customization like the different formats and stream schemas. Other parts don't need to be customized because it is not necessary for this module.
 
 [[img/module-03/Architecture.png|alt=The customization points]]
 
