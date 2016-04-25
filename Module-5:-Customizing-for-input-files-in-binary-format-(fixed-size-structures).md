@@ -33,12 +33,12 @@ When customizing the ITE application, it is recommended to follow the functional
 
 The following figure and table show the points that you need to customize in the ITE application during this module or that influence the customization like the different formats and stream schemas. Other parts don't need to be customized because it is not necessary for this module.
 
-[[img/module-03/Architecture.png|alt=The customization points]]
+[[img/module-05/Architecture.png|alt=The customization points]]
 
 |    Number    |    Functional Block                             |    What needs to be customized?                                                                                                                |
 |--------------|-------------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------|
-|    1         |    FileReader                                   |    A custom file reader is necessary   to read the binary data files that contain fixed-size structures.                                                                                  |
-|    1s        |    Stream, common FileReader output   stream    |    Define the common output stream   for all potential FileReaders, depending on the needed fields for the business   logic and the output.    |
+|    1         |    FileTypeValidator                            |    Custom code is necessary to derive the type of file format from the file name, the type is a custom string and needed later in the framework to route the file to the correct FileReader|
+|    2         |    FileReader                                   |    Different FileReaders are necessary: one containing an fixed-size structure binary parser    |
 
 ## Configuration
 
