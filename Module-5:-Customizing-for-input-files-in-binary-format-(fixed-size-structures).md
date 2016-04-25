@@ -2,14 +2,6 @@
 
 In this module, you extend the ITE application that you created while following the instructions of the modules 1-4, with a file reader for binary data files that contain fixed-size structures. 
 
-Fixed-size structures are a vendor-specific format. A data file contains for example Call Detail Records (CDRs) encoded as fixed-size structures, which means, a number of fields that have fixed lengths each. The following picture shows a fictive data record. 
-
-[[img/module-05/DataRecord.png|alt=Data Record]]
-
-A record as a whole and the included data fields can contain fill bytes. An example for a data field with fill bytes is a digit field for telephone numbers. The maximum length of a telephone number defines the length of the field. In case the number is shorter, the rest of the field contains fill bytes or fill digits. Typically a file contains more than one record. Nevertheless, you need a description issued by the creator of the data files to understand and decode these files.
-
-At the end of this module, your application can process CDRs for SMS and voice calls, which are stored in fixed-size structure binary data files. 
-
 After completing this module you should be able to:
 
 * Configure the file ingestion to recognize the new type of input data files
@@ -22,10 +14,41 @@ You finished at least [module 3](https://github.com/IBMStreams/streamsx.tutorial
 
 # Concepts
 
+Fixed-size structures are a vendor-specific format. A data file contains for example Call Detail Records (CDRs) encoded as fixed-size structures, which means, a number of fields that have fixed lengths each. The following picture shows a fictive data record. 
+
+[[img/module-05/DataRecord.png|alt=Data Record]]
+
+A record as a whole and the included data fields can contain fill bytes. An example for a data field with fill bytes is a digit field for telephone numbers. The maximum length of a telephone number defines the length of the field. In case the number is shorter, the rest of the field contains fill bytes or fill digits. Typically a file contains more than one record. Nevertheless, you need a description issued by the creator of the data files to understand and decode these files.
+
+At the end of this module, your application can process CDRs for SMS and voice calls, which are stored in fixed-size structure binary data files.
+
 Terms used in this tutorial:
 
 * vendor:	The manufacturer of  the network elements that generate the data files.
-* StructureParse:	The com.ibm.streams.teda.parser.binary::StructureParse operator is the parser operator that decodes the fixed-size structure binary data. It is a part of the TEDA toolkit. For getting familiar with the operator, read the description in the IBM Knowledge Center under [Reference > Toolkits > SPL standard and specialized toolkits > com.ibm.streams.teda > com.ibm.streams.teda.parser.binary > StructureParse] (https://www.ibm.com/support/knowledgecenter/SSCRJU_4.1.1/com.ibm.streams.toolkits.doc/spldoc/dita/tk$com.ibm.streams.teda/op$com.ibm.streams.teda.parser.text$StructureParse.html).
+* StructureParse:	The com.ibm.streams.teda.parser.binary::StructureParse operator is the parser operator that decodes the fixed-size structure binary data. It is a part of the TEDA toolkit. For getting familiar with the operator, read the description in the IBM Knowledge Center under [Reference > Toolkits > SPL standard and specialized toolkits > com.ibm.streams.teda > com.ibm.streams.teda.parser.binary > StructureParse] (https://www.ibm.com/support/knowledgecenter/SSCRJU_4.1.1/com.ibm.streams.toolkits.doc/spldoc/dita/tk$com.ibm.streams.teda/op$com.ibm.streams.teda.parser.binary$StructureParse.html).
+
+## Customization Points
+
+When customizing the ITE application, it is recommended to follow the functional flow within the application structure.
+
+The following figure and table show the points that you need to customize in the ITE application during this module or that influence the customization like the different formats and stream schemas. Other parts don't need to be customized because it is not necessary for this module.
+
+[[img/module-03/Architecture.png|alt=The customization points]]
+
+|    Number    |    Functional Block                             |    What needs to be customized?                                                                                                                |
+|--------------|-------------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------|
+|    1         |    FileReader                                   |    A custom file reader is necessary   to read the binary data files that contain fixed-size structures.                                                                                  |
+|    1s        |    Stream, common FileReader output   stream    |    Define the common output stream   for all potential FileReaders, depending on the needed fields for the business   logic and the output.    |
+
+## Configuration
+
+While creating an ITE or - in later modules - a Lookup Manager Application project a `config/config.cfg` configuration file is created that contains the compile-time parameters or submission-time parameter defaults for the application. Typically, you open the config.cfg file once and keep it open during the configuration and customization tasks because you change it during various tasks. Remember to save your changes before building the application.
+
+If config.cfg is mentioned in a task description, this file is meant.
+
+The configuration file contains the description of all non-deprecated parameters as well as settings that are specific to the choices made during the project creation. As an application developer, you decide which parameters are needed in the project. Lastly, it contains settings that are mandatory and need to be changed to fit to the project needs. For getting familiar with all configuration parameters, read the parameter reference in the IBM Knowledge Center under [Reference > Toolkits > SPL standard and specialized toolkits >com.ibm.streams.teda > Parameter reference](http://www.ibm.com/support/knowledgecenter/SSCRJU_4.1.1/com.ibm.streams.toolkits.doc/spldoc/dita/tk$com.ibm.streams.teda/tk$com.ibm.streams.teda$167.html).
+
+Typically, you add parameter assignments below their descriptions.
 
 # Tasks
 
