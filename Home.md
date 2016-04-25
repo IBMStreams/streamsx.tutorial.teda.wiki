@@ -19,7 +19,7 @@ Please perform the tasks that are described in the following tutorial modules:
 * [Module 2: Creating, running, and monitoring the basic mediation application](https://github.com/IBMStreams/streamsx.tutorial.teda/wiki/Module-2:-Creating,-running,-and-monitoring-the-basic-mediation-application)
 * [Module 3: Customizing for input files in CSV format]( https://github.com/IBMStreams/streamsx.tutorial.teda/wiki/Module-3:-Customizing-for-input-files-in-CSV-format)
 * [Module 4: Customizing the business logic (first steps)]( https://github.com/IBMStreams/streamsx.tutorial.teda/wiki/Module-4:-Customizing-the-business-logic-(first-steps))
-* Module 5: Customizing for input files in binary format (fixed-size structures) [under construction]
+* [Module 5: Customizing for input files in binary format (fixed-size structures)]( Module-5:-Customizing-for-input-files-in-binary-format-(fixed-size-structures))
 * Module 6: Customizing for input files in binary format (ASN.1) [under construction]
 * Module 7: [under construction]
 * Module 8: [under construction]
