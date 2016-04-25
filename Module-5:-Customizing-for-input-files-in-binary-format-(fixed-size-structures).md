@@ -195,7 +195,72 @@ Use the Streams Studio’s Project Explorer to create the file mapping.xml in th
 
 Replace the content of the XML file with the following content.
 
-A detailed description of the mapping file of the fixed-size structure binary data parser is contained in the toolkit’s reference in the IBM Knowledge Center under Reference>Toolkits>Specialized toolkits>com.ibm.streams.teda 1.0.1>com.ibm.streams.teda.parser.binary>StructureParse>Mapping Definition Document>Mapping Definition(https://www.ibm.com/support/knowledgecenter/SSCRJU_4.1.1/com.ibm.streams.toolkits.doc/spldoc/dita/tk$com.ibm.streams.teda/op$com.ibm.streams.teda.parser.binary$StructureParse$12.html).
+A detailed description of the mapping file of the fixed-size structure binary data parser is contained in the toolkit’s reference in the IBM Knowledge Center under Reference>Toolkits>Specialized toolkits>com.ibm.streams.teda 1.0.1>com.ibm.streams.teda.parser.binary>StructureParse>Mapping Definition Document>Mapping Definition (https://www.ibm.com/support/knowledgecenter/SSCRJU_4.1.1/com.ibm.streams.toolkits.doc/spldoc/dita/tk$com.ibm.streams.teda/op$com.ibm.streams.teda.parser.binary$StructureParse$12.html).
+
+## Creating the custom binary-encoded data file reader composite
+
+Analog to the reader for CSV files, you copy the **Resources/demoapp.chainprocessor.reader.custom/FileReaderCustom.spl** file to **FileReaderCustomBIN.spl** and rename the contained composite from FileReaderCustom to FileReaderCustomBIN. This composite must be customized to use the built-in binary structure reader, which is demoapp.chainprocessor.reader::FileReaderStructure.
+
+The file contains the composite with the instantiation of a file reader, which follows the frameworks reader interfaces. The framework already contains three configurable file readers: FileReaderCSV, FileReaderASN1, and **FileReaderStructure**. You select the FileReaderStructure file reader and set its parameter values. Two of them are the previously created `structure.xml` and `mapping.xml`. 
+
+The third mandatory parameter is the **parserRecordOutputType**. Similar to the FileReaderCustomCSV, you parameterize this parser operator to generate just the common CDR format ReaderRecordType, which must be the same as in FileReaderCustomCSV.
+
+    public composite FileReaderCustomBIN (
+        input 
+            stream<TypesCommon.FileIngestSchema> FileIn;
+        output
+            stream<TypesCommon.ReaderOutStreamType> ReaderRec,
+            stream<TypesCommon.ParserStatisticsStream> ReaderStat
+    ) {
+        param
+            expression<rstring> $groupId;
+            expression<rstring> $chainId;
+
+        graph
+
+            (
+            stream<TypesCommon.ReaderOutStreamType> ReaderRec;
+            stream<TypesCommon.ParserStatisticsStream> ReaderStat
+            ) = 
+                // ------------------------------------------------
+                // custom code begin
+                // ------------------------------------------------
+                // Select the file reader operator
+                // a) FileReaderCSV or
+                // b) FileReaderASN1 or
+                // c) FileReaderStructure or
+                // d) Create your own parsers based on CustomParserTemplate
+                FileReaderStructure
+                // ------------------------------------------------
+                // custom code end
+                // ------------------------------------------------
+                (FileIn as IN) {
+                param
+                    groupId : $groupId;
+                    chainId : $chainId;
+                    // ------------------------------------------------
+                    // custom code begin
+                    // ------------------------------------------------
+                    // enable parameters below to customize the Parsers
+
+                    /**
+                     * FileReaderCSV/FileReaderStructure/FileReaderASN1: operator record stream output type.
+                     */
+                    parserRecordOutputType: ReaderRecordType; 
+                    /**
+                     * FileReaderStructure: The structure document parameter
+                     */
+                    structureDocument: "etc/structure.xml";
+                    /**
+                     * FileReaderStructure: The mapping document parameter
+                     */
+                    mappingDocument: "etc/mapping.xml";
+                    // ------------------------------------------------
+                    // custom code end
+                    // ------------------------------------------------
+            }
+    }
+
 
 ## Building and starting the ITE application
 
